@@ -1,0 +1,4 @@
+PORTING SAVE TO NEW OS
+
+When porting SAVE to new OS function that need to be changed will be mostly
+those in 'interfaces' directory. 

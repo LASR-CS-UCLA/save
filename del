@@ -1,0 +1,8 @@
+	rm *~ *#
+	rm lib/*~ lib/*#
+	rm save/*~ save/*#
+	rm include/*~ include/*#
+	rm include-glibc/*~ include-glibc/*#
+	rm server/*~ server/*#
+	rm structures/*~ structures/*#
+	

@@ -1,0 +1,103 @@
+KERNEL OPTIONS
+
+In order to compile and run SAVE you need to have some options turned on
+in your Linux Kernel. Unfortunately this usually means getting hold of 
+and compiling new Kernel. SAVE has been tested with Linux 7.1 and kernel 
+2.4.9. It will probably run will kernels 2.4 and newer.
+
+Here are the options you need to turn on (from 2.4.9 kernel):
+
+Code maturity level options
+	Prompt for development and/or incomplete code drivers - y
+
+Loadable module support
+	Enable loadable module support - y
+	Set version information on all module symbols - y
+	Kernel module loader - y
+
+General setup
+	Networking support - y
+	Sysctl support - y
+	
+Networking options
+	Packet socket - y
+	Packet socket mmapped IO - y
+	Kernel/User netlink socket - y
+	Routing messages - y
+	Netlink emulation - y
+	Network packet filtering - y
+	Network packet filtering debugging - n
+	Netfilter configuration
+		Connection tracking - m
+		FTP protocol support - m
+		Userspace queuing via Netlink - y
+		IP tables support - m
+		limit match support - m
+		netfilter MARK match support - m 
+		connection state match support - m
+		Packet filteirng - m
+		REJECT target support - m
+		Full NAT - m
+		MASQUERADE target support - m
+		REDIRECT target support - m
+		Packet mangling - m
+		LOG target support - m
+		ipchains support - n
+		ipfwadm support - n
+	Socket Filtering - y
+	Unix domain sockets - y
+	TCP/IP networking - y 
+	IP multicasting - y
+	IP advanced router - n
+	IP multicast routing - y
+	Fast switching - n
+	Forwarding between high speed interfaces - n
+	
+File systems
+	/proc file system support - y
+
+The rest of option canbe left with default values or set up to suit your 
+system needs. Don't forget to configure network devices according to your 
+networking hardware and to make and install modules after kernel compilation.
+
+IPTABLES
+
+You will need iptables v1.2 or higher. Version 1.2 is included in SAVE 
+main directory. Follow instructions for installation. Once you are done, 
+copy libipq.a from iptables-1.2.3/libipq to /usr/lib directory. 
+Then use instructions from test directory to test if iptables are working.
+
+COMPILING AND RUNNING SAVE
+
+See if you need to change some options in save.config. If you need debugging 
+and logging of messages turn it on here.
+  
+Check if you need to change something in Makefile. Then do 
+	make clean
+	make
+The executable will be save/save.
+
+Before running, see if you want to change ipt script in main directory. 
+This script will set iptables to capture all incoming SAVE packets and 
+deliver them to a queue, from where SAVE fetches them. 
+Execute this script before running SAVE.
+
+By telnetting to 7778 port on your local machine you should be able to 
+connect to SAVE server and query datat structures. Type help to see all 
+commands.
+
+ROUTING PROTOCOLS
+
+To test SAVE you will probably want to run some routing protocol and to 
+artificially set routes. SAVE is independent on your choice of routing 
+software. Included in this distribution is ZEBRA software (www.zebra.org) 
+that we used in our testbed.
+
+Enjoy!
+
+
+
+
+
+
+

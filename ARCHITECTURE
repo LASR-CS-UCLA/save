@@ -1,0 +1,59 @@
+SAVE has been designed with modularity and portability in mind. 
+
+MAIN BODY OF SAVE:
+
+save 
+	contains main SAVE protocol functionalities in file save.c
+
+server
+	server.c implements telnet server that helps user query SAVE structures
+
+structures
+	contains implementation of 
+		forwarding table (ftable.c), 
+		incoming table (itable.c), 
+		incoming tree (itree.c), 
+		some address structures like prefixes, address sets 
+		and address set vectors (address.c)
+		binary prefix tree (btree.c)
+	 	source address set (sas.c)
+		save update (save_update.c)
+
+include:
+	various include files
+
+
+NETLINK INTERFACE:
+
+lib:
+	various library files for Netlink messaging
+
+KERNEL INTERFACE:
+
+interfaces:
+	forwarding table monitoring (fwtable_monitor.c)
+	IP neighbors monitoring (interfaces.c)
+	IP queue monitoring (qmon.c)
+	Some routing table functions (rtm_map.c)
+	
+SOME ADDITIONAL INCLUDE FILES:
+	
+include-glibc:
+	Files needed by SAVE (actually by iproute2 functions) that your 
+system might not have. 
+
+HOW SAVE WORKS:
+
+SAVE interfaces kernel through files in 'interfaces' directory. At the
+beginning Kernel routing table is fetched through fwtable_monitor functions
+and stored internally through functions in ftable. Neighbor map is fetched
+interface map (this basically gives binding of IP addresses to MAC addresses 
+of router's neighbors). Source address space is initialized using information 
+from file specified in SAS_FILE variable in save.config. 
+
+SAVE then goes on sending and receiving SAVE updates. Any change in routing 
+table is captured by fwtable_monitor and delivered to SAVE. Any incoming 
+SAVE packet is captured by qmon through iptables rules and delivered to 
+SAVE. 
+ 
+
