@@ -5,5 +5,5 @@ See INSTALL for installation directions.
 
 See ARCHITECTURE to see what functionality is implemented in which file.
 
-See DEVEL for instructions for porting SAVE to new OS.
+See DEVELOP for instructions for porting SAVE to new OS.
 
