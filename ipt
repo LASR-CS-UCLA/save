@@ -1,0 +1,3 @@
+iptables -A INPUT -p save -j QUEUE
+iptables -A FORWARD -p save -j QUEUE
+iptables -L

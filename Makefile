@@ -33,7 +33,7 @@ CFLAGS = $(CCOPTS) $(GLIBCFIX) -I$(KERNEL_INCLUDE) -Wall -I../include -include .
 
 LDLIBS += -L../lib -lnetlink -lutil -lm
 
-SUBDIRS=lib save
+SUBDIRS=lib save test
 
 LIBNETLINK=../lib/libnetlink.a ../lib/libutil.a
 
