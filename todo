@@ -1,0 +1,17 @@
+make a list of socket functions and structures
+find ip addr show to see how to discover interface address
+when sending save update put source address of the interface
+generate periodic save updates
+generate triggered save updates
+construct tree and table
+reconnect computers to reflect real topology
+do FREE for every MALLOC
+add lock on some structs
+use ll_init_map from ll_map.c to learn MAC addresses of all interfaces
+handle addition of new neighbor!!!!
+change name of fwtable to ftable
+handle default interface
+change server.c so to limit max number of connections, now it just hangs 
+in modify_and send_save_update change handling for superset to actually preserve old destination range from save update
+handle replaceable updates, do not forward them
+provide logging if required in save.config

@@ -1,0 +1,9 @@
+SAVE suite borrows heavily from iproute2 written by Alexey Kuznetsov 
+(kuznet@ms2.inr.ac.ru)
+
+See INSTALL for installation directions.
+
+See ARCHITECTURE to see what functionality is implemented in which file.
+
+See DEVEL for instructions for porting SAVE to new OS.
+
