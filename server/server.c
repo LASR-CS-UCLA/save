@@ -164,9 +164,9 @@ char* handle_command(char* buf, int* status)
 
 /*********************************************
  * accept_connection:			     *
- *   	Server part that displays promp,t    *
- *      reads user request from socket       *
- *      ande returns response                *
+ *   	Server part that displays prompt,    *
+ *      reads user request from socket,      *
+ *      and returns response                 *
  *      input: socket descriptor             *
  *      output: void                         *
  *********************************************/
@@ -229,10 +229,10 @@ void server_start()
   FD_ZERO(&readfds);
   
   if ((sockfd = socket(AF_INET, SOCK_STREAM, 0)) == -1) 
-	  {
-	    perror("socket");
-	    exit(1);
-	  }
+    {
+      perror("socket");
+      exit(1);
+    }
 	
   /* set up my address */
   memset(&my_addr, 0, sizeof(struct sockaddr_in));
@@ -284,28 +284,3 @@ void server_start()
 	}
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
